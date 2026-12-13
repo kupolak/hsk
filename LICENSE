@@ -2,9 +2,6 @@ MIT License
 
 Copyright (c) 2026 Jakub Polak
 
-The word lists in lib/hsk/data come from complete-hsk-vocabulary by Yanis Zafirópulos
-(https://github.com/drkameleon/complete-hsk-vocabulary), also MIT; its license is in data/.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -22,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The word lists in lib/hsk/data are built from complete-hsk-vocabulary by Yanis
+Zafirópulos (MIT), hsk-vocabulary by Clement Venard (MIT) and
+HSK-3.0-words-list by krmanik (compiled from the official HSK lists); their
+licenses are in data/. Their meanings come from CC-CEDICT
+(https://cc-cedict.org), licensed under Creative Commons Attribution-ShareAlike
+4.0 (https://creativecommons.org/licenses/by-sa/4.0/), and the word lists are
+shared under the same license.

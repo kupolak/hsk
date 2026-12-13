@@ -5,7 +5,8 @@ module HSK
   module Anki
     def self.tsv(text, above:, standard: HSK.standard)
       Analysis.new(text, standard:).words.filter_map(&:entry).uniq(&:word).select { |entry| entry.level(standard).to_i > above }
-              .map { |entry| [entry.word, entry.pinyin.first, entry.meanings.first(3).join("; "), "HSK#{entry.level(standard)}"].join("\t") }.join("\n")
+              .map { |entry| [entry.word, entry.pinyin.first, entry.meanings.first(3).join("; "), "HSK#{HSK.label(entry.level(standard))}"].join("\t") }
+              .join("\n")
     end
   end
 end

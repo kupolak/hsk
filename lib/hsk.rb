@@ -8,16 +8,22 @@ require_relative "hsk/version"
 #   HSK.pinyin("我喜欢学习汉语。")  # => "我(wǒ)喜欢(xǐ huan)学习(xué xí)汉语(Hàn yǔ)。"
 module HSK
   HAN = /\p{Han}/
-  class << self
-    # :new (HSK 3.0, the default), :old (HSK 2.0) or :newest.
-    attr_writer :standard
 
+  class << self
+    # :new (the HSK 3.0 standard of 2021, the default), :newest (the HSK 3.0 syllabus of 2025) or :old (HSK 2.0).
     def standard = @standard || :new
+    def standard=(value)
+      @standard = Dictionary.key(value).to_sym
+    end
+
     def lookup(word) = Dictionary.lookup(word)
     def level(word, standard: self.standard) = Dictionary.level(word, standard:)
     def analyze(text, **options) = Analysis.new(text, **options)
     def pinyin(text, format: :text) = Pinyin.annotate(text, format:)
     def tokenize(text) = Tokenizer.tokenize(text)
+
+    # How the exams name a level: 7 is the 7-9 band of HSK 3.0.
+    def label(level) = level == 7 ? "7-9" : level.to_s
   end
 end
 
