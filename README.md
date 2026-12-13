@@ -21,12 +21,13 @@ HSK.level("爱好")                     # => 1      (HSK 3.0 by default)
 HSK.level("爱好", standard: :old)     # => 3
 HSK.lookup("愛好").word               # => "爱好" (traditional forms work too)
 HSK.lookup("爱好").meanings.first     # => "to like"
+HSK.lookup("爱好").pinyin             # => ["ài hào"]
 
 result = HSK.analyze("我喜欢学习汉语。他每天都在图书馆看书。")
-result.level      # => 2   the lowest level whose words cover 90% of the text
-result.levels     # => {1=>11, 2=>2, ...}  running words by level, nil = outside the lists
-result.coverage   # => {1=>0.85, 2=>0.92, ...}
-result.unknown    # words outside the lists
+result.level      # => 1   the lowest level whose words cover 90% of the text
+result.levels     # => {1=>11, 3=>1}   running words by level, nil = outside the lists
+result.coverage   # => {1=>0.917, 2=>0.917, 3=>1.0, ...}
+result.unknown    # => []  words outside the lists
 
 HSK.pinyin("我喜欢学习汉语。")               # => "我(wǒ)喜欢(xǐ huan)学习(xué xí)汉语(Hàn yǔ)。"
 HSK.pinyin("我喜欢", format: :html)          # => "<ruby>我<rt>wǒ</rt></ruby>..."

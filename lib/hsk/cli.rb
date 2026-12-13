@@ -17,6 +17,10 @@ module HSK
         opts.on("-a", "--above LEVEL", Integer, "export: words above this level") { |value| options[:above] = value }
         opts.on("-v", "--version") { return out.puts(VERSION) || 0 }
       end.parse!(args)
+    rescue OptionParser::ParseError => error
+      warn "hsk: #{error.message}"
+      return 2
+    else
       command = COMMANDS.include?(args.first) ? args.shift : "analyze"
       input = read(args)
       out.puts(output(command, input, options))

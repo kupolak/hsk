@@ -10,7 +10,7 @@ STANDARDS = { "o" => "old", "n" => "new", "t" => "newest" }.freeze
 root = File.expand_path("..", __dir__)
 words = JSON.parse(File.read(File.join(root, "data/complete.min.json"))).to_h do |entry|
   forms = entry["f"]
-  levels = entry["l"].each_with_object({}) { |tag, out| out[STANDARDS.fetch(tag[0])] = tag[1..].to_i }
+  levels = entry["l"].each_with_object({}) { |tag, out| out[STANDARDS.fetch(tag[0])] = [out[STANDARDS.fetch(tag[0])], tag[1..].to_i].compact.min }
   [entry["s"], { "l" => levels, "p" => forms.map { |form| form.dig("i", "y") }.uniq, "m" => forms.flat_map { |form| form["m"] }.uniq,
                  "t" => (forms.map { |form| form["t"] } - [entry["s"]]).uniq, "pos" => entry["p"], "q" => entry["q"] }]
 end

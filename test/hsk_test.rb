@@ -16,6 +16,8 @@ class HSKTest < Minitest::Test
   def test_tokenizes_by_the_longest_listed_word
     assert_equal %w[我 喜欢 学习 汉语 。], HSK.tokenize("我喜欢学习汉语。").map(&:text)
     assert_equal ["Hello", " ", "世界"], HSK.tokenize("Hello 世界").map(&:text)
+    assert_equal %w[我 在 學習 中文 ，], HSK.tokenize("我在學習中文，").map(&:text), "traditional text"
+    assert_equal ["2024", "年", "😀"], HSK.tokenize("2024年😀").map(&:text)
   end
 
   def test_analysis_finds_the_level_that_covers_the_text
@@ -41,5 +43,7 @@ class HSKTest < Minitest::Test
     out = StringIO.new
     assert_equal 0, HSK::CLI.run(["analyze", "-f", "json", "我喜欢汉语"], out:)
     assert_equal "new", JSON.parse(out.string)["standard"]
+    _, err = capture_io { assert_equal 2, HSK::CLI.run(["-s", "bogus", "我"], out:) }
+    assert_match(/invalid argument/, err)
   end
 end
